@@ -120,7 +120,7 @@
     </header>
     
     <div class="custom-search-box">
-      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาหัวข้อธรรม, หลักสมาธิ... (เช่น ทิพยอำนาจ, อภิญญา)">
+      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาหัวข้อธรรม, คำสอนหลวงปู่วัย...">
       <div id="search-status" class="search-status"></div>
       <div id="search-results"></div>
     </div>
@@ -147,15 +147,16 @@
     fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap';
     document.head.appendChild(fontLink);
 
+    const DEFAULT_BOOK_TITLE = "รวมพระธรรมเทศนา หลวงปู่วัย จตฺตาลโย";
     const SUB_BOOKS = {
-      "thipphaya-amnat": "ทิพยอำนาจ"
+      "ngam-bueang-ton": "งามเบื้องต้น"
     };
 
     function getBookTitle(url) {
       for (const [folder, title] of Object.entries(SUB_BOOKS)) {
         if (url.includes(folder)) return title;
       }
-      return "ผลงานนิพนธ์พระอริยคุณาธาร";
+      return DEFAULT_BOOK_TITLE;
     }
 
     const themeBtn = document.getElementById('theme-btn');
@@ -274,7 +275,7 @@
         });
 
         if (score > 0) {
-          if (currentBook !== "ผลงานนิพนธ์พระอริยคุณาธาร" && doc.bookTitle === currentBook) {
+          if (currentBook !== DEFAULT_BOOK_TITLE && doc.bookTitle === currentBook) {
             score += 1000;
           }
           matches.push({ bookTitle: doc.bookTitle, url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
